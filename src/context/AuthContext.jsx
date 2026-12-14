@@ -12,7 +12,7 @@ import { auth, firebaseReady } from '../lib/firebase'
 const AuthContext = createContext(null)
 
 export function isInstitutionalEmail(value) {
-  return /^[^\\s@]+@(?:[a-z0-9-]+\\.)*ac\\.bd$/i.test(value.trim())
+  return /^[^\s@]+@(?:[a-z0-9-]+\.)*ac\.bd$/i.test(value.trim())
 }
 
 export function AuthProvider({ children }) {
