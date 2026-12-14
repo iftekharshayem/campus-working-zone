@@ -52,10 +52,12 @@ export function AuthProvider({ children }) {
       await signOut(auth)
       throw new Error('Please verify your email from the message sent to your inbox, then sign in again.')
     }
+    setUser(credential.user)
   }
 
   async function logout() {
     if (auth) await signOut(auth)
+    setUser(null)
   }
 
   const value = useMemo(
