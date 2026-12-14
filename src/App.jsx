@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowRight, BookOpen, Check, ChevronRight, CircleHelp, Clock3, FileText, GraduationCap, LayoutDashboard, LockKeyhole, LogOut, Menu, Plus, Search, ShieldCheck, Sparkles, StickyNote, Trash2, X } from 'lucide-react'
 import { Button } from './components/ui/button'
 import { Card, CardContent, CardHeader } from './components/ui/card'
@@ -60,7 +60,7 @@ function Landing() {
   <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8"><div className="mx-auto max-w-xl text-center"><p className="text-xs font-bold tracking-[.18em] text-[#7d987e]">SIMPLE ON PURPOSE</p><h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#294432]">Everything in its right place.</h2><p className="mt-3 text-sm leading-7 text-[#7b877d]">Spend less time organising and more time understanding what you learn.</p></div><div className="mt-10 grid gap-4 md:grid-cols-3">{[{icon:StickyNote,title:'Notes that make sense',desc:'Capture class ideas and keep your subject notes together.'},{icon:ShieldCheck,title:'A private workspace',desc:'Institutional email verification helps keep your space secure.'},{icon:Clock3,title:'Pick up where you left off',desc:'A clear dashboard gives you a quick view of your learning.'}].map(({icon:Icon,title,desc})=><Card key={title} className="p-6"><span className="inline-flex rounded-xl bg-[#edf3eb] p-3 text-[#5d8062]"><Icon size={19}/></span><h3 className="mt-5 font-display text-lg font-extrabold text-[#2c4633]">{title}</h3><p className="mt-2 text-sm leading-6 text-[#7d897e]">{desc}</p></Card>)}</div></section><PageFooter/></>
 }
 
-function AuthPage({ mode, onLogin }) {
+function isInstitutionalEmail(value) {\n  return /^[^\\s@]+@(?:[a-z0-9-]+\\.)*ac\\.bd$/i.test(value.trim())\n}\n\nfunction ProtectedRoute({ user, children }) {\n  return user ? children : <Navigate to=\"/login\" replace />\n}\n\nfunction AuthPage({ mode, onLogin }) {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -70,7 +70,7 @@ function AuthPage({ mode, onLogin }) {
   const register = mode === 'register'
   function submit(e) {
     e.preventDefault(); setError(''); setNotice('')
-    if (!email.trim().toLowerCase().endsWith('@ac.bd')) { setError('Please use your institutional email address ending in @ac.bd.'); return }
+    if (!isInstitutionalEmail(email)) { setError('Please use your institutional email, such as student@iiuc.ac.bd.'); return }
     if (password.length < 6) { setError('Password must be at least 6 characters.'); return }
     if (register && !name.trim()) { setError('Please enter your name.'); return }
     if (register) { setNotice('The interface is ready. Firebase email verification will be enabled in the next setup stage.'); return }
