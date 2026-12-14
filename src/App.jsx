@@ -3,7 +3,8 @@ import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from
 import { ArrowRight, BookOpen, Check, ChevronRight, CircleHelp, Clock3, FileText, GraduationCap, LayoutDashboard, LockKeyhole, LogOut, Menu, Plus, Search, ShieldCheck, Sparkles, StickyNote, Trash2, X } from 'lucide-react'
 import { Button } from './components/ui/button'
 import { Card, CardContent, CardHeader } from './components/ui/card'
-import { Input } from './components/ui/input'\nimport { Alert } from './components/ui/alert'
+import { Input } from './components/ui/input'
+import { Alert } from './components/ui/alert'
 
 const initialNotes = [
   { id: 1, title: 'Data Structures — Stack', content: 'A stack follows the LIFO principle: Last In, First Out. Remember the push and pop operations for the next class.', date: 'Today', tag: 'CSE' },
