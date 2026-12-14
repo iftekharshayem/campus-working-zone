@@ -25,7 +25,7 @@ export function AuthProvider({ children }) {
       return undefined
     }
     return onAuthStateChanged(auth, (nextUser) => {
-      setUser(nextUser)
+      setUser(nextUser?.emailVerified ? nextUser : null)
       setLoading(false)
     })
   }, [])
@@ -36,9 +36,13 @@ export function AuthProvider({ children }) {
       throw new Error('Use an institutional email such as student@iiuc.ac.bd.')
     }
     const credential = await createUserWithEmailAndPassword(auth, email.trim(), password)
-    if (name.trim()) await updateProfile(credential.user, { displayName: name.trim() })
-    await sendEmailVerification(credential.user)
-    await signOut(auth)
+    try {
+      if (name.trim()) await updateProfile(credential.user, { displayName: name.trim() })
+      await sendEmailVerification(credential.user)
+    } finally {
+      // A newly registered account must verify its email before entering the workspace.
+      await signOut(auth)
+    }
   }
 
   async function login(email, password) {
