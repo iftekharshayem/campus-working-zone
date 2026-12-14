@@ -2,32 +2,48 @@
 
 A responsive React single-page workspace for campus learning and personal notes.
 
-## Current implementation
-- Vite + React application with React Router and Tailwind CSS.
+## Implemented
+- Vite + React SPA with React Router and Tailwind CSS.
 - Landing, sign-in, registration, dashboard, notes and fallback pages.
 - Responsive navigation and reusable Button, Card, Input and Alert UI components.
-- Notes preview supports create, read, update, delete and search in page state.
-- Private dashboard and notes routes redirect to sign-in when no preview user is active.
-- Institutional email format accepts addresses such as `student@iiuc.ac.bd` and `student@ac.bd`.
-- GitHub Actions runs a production build check on pushes and pull requests.
+- Firebase SDK setup using Vite environment variables.
+- Email/password registration with verification email and verified-email login checks.
+- Institutional email validation for addresses such as `student@iiuc.ac.bd`.
+- Protected dashboard and notes routes.
+- Firestore notes subscription and create, read, update and delete operations scoped to the signed-in user's UID.
+- Firestore security rules in `firestore.rules` require verified institutional users and enforce note ownership.
+- GitHub Actions production build check on pushes and pull requests.
 
-## Important: preview mode only
-Firebase Authentication and Cloud Firestore are **not connected yet**. The current sign-in form is a UI preview, not real account authentication. Notes are temporary in-memory sample data and do not persist after refresh. Do not use this preview to store private information.
+## Setup required from the project owner
+Firebase project configuration is not yet filled in. Copy `.env.example` to `.env` and replace each placeholder with the values from the Firebase Web App configuration. Do not commit `.env`, passwords, service-account files or private credentials.
+
+In Firebase Console:
+1. Enable Authentication → Email/Password.
+2. Enable Cloud Firestore.
+3. Publish the rules from `firestore.rules`.
+4. Add the Firebase Web App configuration to the local `.env` file.
+
+The app uses exactly one Firestore collection: `notes`. Each note stores `title`, `content`, `userId` and `createdAt`.
 
 ## Run locally
 1. Install Node.js 20 or later.
 2. Run `npm install`.
-3. Run `npm run dev`.
-4. Open the local URL printed by Vite.
+3. Create the local `.env` file as described above.
+4. Run `npm run dev`.
+5. Open the local URL printed by Vite.
 
 To create a production build, run `npm run build`.
 
-## Firebase integration still required
-The next stage must connect Firebase Email/Password Authentication, email verification, persistent auth state and Cloud Firestore. Firestore must contain exactly one collection named `notes`, with ownership rules so each signed-in user can access only their own notes. The real Firebase web configuration belongs in a local `.env` file, which must never be committed. Never commit service-account credentials.
+## Testing still required
+- Add the real Firebase Web App config and verify that the app initializes.
+- Test registration, verification email, verified and unverified login, refresh persistence and sign-out.
+- Test note CRUD and confirm one user cannot access another user's notes.
+- Test all routes and responsive layouts in a browser.
+- Complete deployment and prepare the final submission ZIP.
 
 ## AI-assisted development log
-- **Task understanding:** build the required campus workspace SPA and then connect Firebase securely.
-- **AI assistance:** AI helped scaffold the React/Vite project, page layout and reusable UI foundation.
-- **Decisions:** complete and check the frontend foundation before Firebase setup; keep authentication and notes clearly labelled as preview-only until Firebase is connected.
-- **Testing:** GitHub Actions is configured to run `npm install` and `npm run build`. Manual browser testing and Firebase end-to-end tests remain pending.
-- **Reflection:** AI-generated code still needs human review and real testing before submission.
+- **Task understanding:** build the campus workspace SPA and connect Firebase securely.
+- **AI assistance:** AI helped scaffold the React/Vite project, reusable UI, Firebase authentication flow, Firestore operations and security rules.
+- **Decisions:** keep Firebase configuration in local environment variables, require verified institutional email, and enforce ownership in Firestore rules rather than relying only on frontend checks.
+- **Testing:** GitHub Actions runs `npm install` and `npm run build`; Firebase end-to-end and browser tests remain pending.
+- **Reflection:** generated code and security rules must be tested against the real Firebase project before submission.
