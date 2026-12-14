@@ -4,7 +4,6 @@ import {
   deleteDoc,
   doc,
   onSnapshot,
-  orderBy,
   query,
   serverTimestamp,
   updateDoc,
@@ -18,15 +17,24 @@ function notesCollection() {
 }
 
 export function subscribeToNotes(userId, onNotes, onError) {
+  // Filter by owner in Firestore, then sort locally. This avoids requiring
+  // a composite index for the userId + createdAt query.
   const notesQuery = query(
     notesCollection(),
     where('userId', '==', userId),
-    orderBy('createdAt', 'desc'),
   )
 
   return onSnapshot(
     notesQuery,
-    (snapshot) => onNotes(snapshot.docs.map((item) => ({ id: item.id, ...item.data() }))),
+    (snapshot) => {
+      const notes = snapshot.docs.map((item) => ({ id: item.id, ...item.data() }))
+      notes.sort((a, b) => {
+        const aTime = a.createdAt?.toMillis?.() ?? 0
+        const bTime = b.createdAt?.toMillis?.() ?? 0
+        return bTime - aTime
+      })
+      onNotes(notes)
+    },
     onError,
   )
 }
