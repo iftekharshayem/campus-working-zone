@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { Link, NavLink, Navigate, Route, Routes, useNavigate } from 'react-router-dom'
 import { ArrowRight, BookOpen, Check, ChevronRight, CircleHelp, Clock3, FileText, GraduationCap, LayoutDashboard, LockKeyhole, LogOut, Menu, Plus, Search, ShieldCheck, Sparkles, StickyNote, Trash2, X } from 'lucide-react'
 import { Button } from './components/ui/button'
 import { Card, CardContent, CardHeader } from './components/ui/card'
@@ -23,7 +23,6 @@ function Brand({ light = false }) {
 
 function SiteNav({ user, onSignOut }) {
   const [open, setOpen] = useState(false)
-  const location = useLocation()
   const links = user ? [{ to: '/dashboard', label: 'Overview', icon: LayoutDashboard }, { to: '/notes', label: 'My Notes', icon: StickyNote }] : []
   return <header className="sticky top-0 z-30 border-b border-[#e9ede6] bg-[#f7f8f5]/90 backdrop-blur-xl">
     <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 lg:px-8">
@@ -52,7 +51,7 @@ function Landing() {
       </div>
       <div className="relative mx-auto w-full max-w-[490px]"><div className="absolute -right-8 -top-8 h-40 w-40 rounded-full bg-[#e1eadc] blur-2xl"/><div className="absolute -bottom-8 -left-8 h-40 w-40 rounded-full bg-[#e9e9d8] blur-2xl"/>
         <Card className="relative rotate-[1deg] overflow-hidden border-[#e4e9df]"><div className="flex items-center justify-between border-b border-[#edf0eb] px-6 py-5"><div><p className="text-xs font-semibold text-[#8b968c]">YOUR WORKSPACE</p><p className="mt-1 font-display text-lg font-extrabold text-[#294432]">A little more organised.</p></div><span className="rounded-xl bg-[#edf4eb] p-3 text-[#507553]"><LayoutDashboard size={20}/></span></div>
-          <CardContent className="space-y-4 pt-5"><div className="grid grid-cols-2 gap-3"><div className="rounded-2xl bg-[#f3f6f1] p-4"><p className="text-xs text-[#7b887c]">Saved notes</p><p className="mt-2 font-display text-3xl font-extrabold text-[#294432]">12</p><p className="mt-1 text-[11px] text-[#8a978b]">Across your subjects</p></div><div className="rounded-2xl bg-[#f8f6ef] p-4"><p className="text-xs text-[#8d8877]">This week</p><p className="mt-2 font-display text-3xl font-extrabold text-[#625b3f]">04</p><p className="mt-1 text-[11px] text-[#a39b85]">Notes created</p></div></div>
+          <CardContent className="space-y-4 pt-5"><div className="grid grid-cols-2 gap-3"><div className="rounded-2xl bg-[#f3f6f1] p-4"><p className="text-xs text-[#7b887c]">Sample notes</p><p className="mt-2 font-display text-3xl font-extrabold text-[#294432]">03</p><p className="mt-1 text-[11px] text-[#8a978b]">Example entries</p></div><div className="rounded-2xl bg-[#f8f6ef] p-4"><p className="text-xs text-[#8d8877]">Workspace</p><p className="mt-2 font-display text-3xl font-extrabold text-[#625b3f]">Demo</p><p className="mt-1 text-[11px] text-[#a39b85]">Preview only</p></div></div>
             <div className="rounded-2xl border border-[#edf0eb] p-4"><div className="mb-4 flex items-center justify-between"><span className="text-sm font-bold text-[#334c39]">Recent notes</span><span className="text-xs text-[#91a092]">Preview</span></div>{initialNotes.slice(0,2).map(n=><div key={n.id} className="flex items-start gap-3 border-t border-[#f0f2ee] py-3 first:border-0"><span className="mt-0.5 rounded-lg bg-[#edf3eb] p-2 text-[#6d8b70]"><FileText size={15}/></span><div className="min-w-0"><p className="truncate text-sm font-semibold text-[#405443]">{n.title}</p><p className="mt-1 line-clamp-1 text-xs text-[#9aa39a]">{n.content}</p></div><ChevronRight size={15} className="ml-auto mt-1 shrink-0 text-[#aab4aa]"/></div>)}</div>
             <div className="flex items-center gap-3 rounded-xl bg-[#244b38] p-4 text-white"><span className="rounded-lg bg-white/10 p-2"><LockKeyhole size={17}/></span><div><p className="text-sm font-bold">Your space stays yours</p><p className="mt-0.5 text-[11px] text-[#d0dfd1]">Institutional sign-in · Private notes</p></div><Check size={18} className="ml-auto text-[#c6dfc6]"/></div>
           </CardContent></Card>
