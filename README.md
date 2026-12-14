@@ -15,13 +15,13 @@ A responsive React single-page workspace for campus learning and personal notes.
 - GitHub Actions production build check on pushes and pull requests.
 
 ## Setup required from the project owner
-Firebase project configuration is not yet filled in. Copy `.env.example` to `.env` and replace each placeholder with the values from the Firebase Web App configuration. Do not commit `.env`, passwords, service-account files or private credentials.
+Firebase Web App configuration for the Campus Working Zone project is prefilled in `.env.example`. Copy `.env.example` to `.env` before running locally. The Firebase web config (including the API key) is public client configuration, not a service-account credential. Never commit `.env`, passwords, service-account JSON files or private keys.
 
 In Firebase Console:
 1. Enable Authentication → Email/Password.
 2. Enable Cloud Firestore.
 3. Publish the rules from `firestore.rules`.
-4. Add the Firebase Web App configuration to the local `.env` file.
+4. Copy `.env.example` to `.env` (the public web config is already filled in).
 
 The app uses exactly one Firestore collection: `notes`. Each note stores `title`, `content`, `userId` and `createdAt`.
 
